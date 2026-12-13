@@ -1,0 +1,18 @@
+import { useState } from 'react';
+import { Sword, WandSparkles, Crosshair, ChevronRight } from 'lucide-react';
+import type { GameConfig, Gender, HeroClass } from './types';
+
+const classes: { name: HeroClass; description: string; icon: typeof Sword }[] = [
+  { name: 'GUERREIRO', description: 'A força que enfrenta as trevas.', icon: Sword },
+  { name: 'MAGO', description: 'O poder além do véu.', icon: WandSparkles },
+  { name: 'ASSASSINO', description: 'A morte que caminha em silêncio.', icon: Crosshair },
+];
+export function HeroSprite({ heroClass, gender }: { heroClass: HeroClass; gender: Gender }) {
+  return <div className={`hero-sprite hero-${heroClass.toLowerCase()}`}><svg viewBox="0 0 64 96" width="64" height="96" shapeRendering="crispEdges" aria-hidden="true"><ellipse cx="32" cy="88" rx="25" ry="5" fill="var(--iron-shadow)"/><path d="M22 32H43L49 76H15Z" fill={heroClass === 'MAGO' ? 'var(--mystic)' : 'var(--blood-dark)'}/><path d="M24 64H32V85H19V78H24M35 64H43V78H47V85H35" fill="var(--iron-edge)"/><path d="M20 35H46V63H20Z" fill={heroClass === 'GUERREIRO' ? 'var(--steel-light)' : 'var(--iron-edge)'}/><path d="M23 42H42V55H23Z" fill="var(--iron-shadow)"/><path d="M27 18H40V34H27Z" fill="var(--parchment)"/><path d={gender === 'FEMININO' ? 'M24 14H42V38H37V19H29V37H22V21Z' : 'M24 14H42V22H24Z'} fill="var(--wood-light)"/><path d="M29 25H32V27H29M36 25H39V27H36" fill="var(--iron-shadow)"/>{heroClass === 'MAGO' ? <><path d="M19 18L31 0L44 18Z" fill="var(--mystic)"/><path d="M52 28H55V81H52Z" fill="var(--bronze-light)"/><path d="M49 21H59V31H49Z" fill="var(--gold-light)" className="blood-rune"/></> : heroClass === 'GUERREIRO' ? <><path d="M22 17H42V24H22Z" fill="var(--steel-light)"/><path d="M49 30H53V65H49Z" fill="var(--steel-light)"/><path d="M44 59H58V63H44Z" fill="var(--bronze-light)"/><path d="M10 43H23V63H10L6 54Z" fill="var(--bronze)"/></> : <><path d="M22 14H42V23H22Z" fill="var(--iron-edge)"/><path d="M25 29H42V34H25Z" fill="var(--blood)"/><path d="M9 41H13V58H9M50 39H54V56H50" fill="var(--steel-light)"/></>}<path d="M29 56H37V61H29Z" fill="var(--bronze-light)"/></svg></div>;
+}
+export function HeroSelection({ onStart }: { onStart: (config: GameConfig) => void }) {
+  const [act, setAct] = useState<1 | 2 | 3>(1);
+  const [gender, setGender] = useState<Gender>('MASCULINO');
+  const [heroClass, setHeroClass] = useState<HeroClass>('GUERREIRO');
+  return <div className="hero-selection"><div className="selection-options"><fieldset><legend>ESCOLHA O ATO</legend><div className="segmented">{([1, 2, 3] as const).map(value => <button key={value} aria-pressed={act === value} onClick={() => setAct(value)}>ATO {value === 1 ? 'I' : value === 2 ? 'II' : 'III'}</button>)}</div></fieldset><fieldset><legend>GÊNERO</legend><div className="segmented">{(['MASCULINO', 'FEMININO'] as const).map(value => <button key={value} aria-pressed={gender === value} onClick={() => setGender(value)}>{value}</button>)}</div></fieldset></div><p className="section-label">ESCOLHA SEU HERÓI</p><div className="hero-cards">{classes.map(({ name, description, icon: Icon }) => <button key={name} className="hero-card" aria-pressed={heroClass === name} onClick={() => setHeroClass(name)}><div className="sprite-slot" data-hero-class={name} data-gender={gender}><HeroSprite heroClass={name} gender={gender}/></div><span className="hero-class"><Icon size={15}/>{name}</span><span className="hero-description">{description}</span></button>)}</div><p className="selection-lore">A lua de sangue aguarda. Seu destino começa no altar.</p><button className="metal-button primary-button enter-button" onClick={() => onStart({ heroClass, gender, act })}>ENTRAR NO ABISMO <ChevronRight size={18}/></button></div>;
+}

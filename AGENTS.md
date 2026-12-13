@@ -45,3 +45,10 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Menu architecture
+- Keep the exportable menu in `src/components/menu/` with typed props and callbacks; the route only hosts the integration preview, so Phaser never becomes a UI dependency.
+- Share one active action between altar hotspots and menu plates so pointer, keyboard and touch interactions remain synchronized.
+- Use Radix dialog primitives for menu panels to preserve focus trapping, Escape dismissal and visible touch-friendly back controls.
+- Keep game settings and scores controlled by the host; demo state is transient and must not pretend to save game progress.
+- Use lightweight SVG objects and CSS effects, with reduced-motion support; the chapel is a separately generated CDN asset, keeping the scene independent of interactive objects.
